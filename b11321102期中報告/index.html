@@ -33,5 +33,32 @@
             </nav>
         </div>
     </header>
+    <script>
+        const mapContainer = document.querySelector('.map-container');
+        const links = document.querySelectorAll('.main-nav a');
+
+        links.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault(); // 1. 先暫停原本立刻跳轉的動作
+                const targetUrl = this.getAttribute('href'); // 記住要去的網址
+
+                // 2. 取得你點擊的這個地標在地圖上的相對位置，設為「放大的中心點」
+                const mapRect = mapContainer.getBoundingClientRect();
+                const pinRect = this.getBoundingClientRect();
+                const originX = ((pinRect.left + pinRect.width / 2 - mapRect.left) / mapRect.width) * 100;
+                const originY = ((pinRect.top + pinRect.height / 2 - mapRect.top) / mapRect.height) * 100;
+
+                mapContainer.style.transformOrigin = `${originX}% ${originY}%`;
+
+                // 3. 加上 zoom-in 樣式，開始放大淡出
+                mapContainer.classList.add('zoom-in');
+
+                // 4. 等 0.6 秒（動畫播完）後再真正跳轉網頁
+                setTimeout(() => {
+                    window.location.href = targetUrl;
+                }, 900);
+            });
+        });
+    </script>
 </body>
 </html>

@@ -255,3 +255,15 @@
     bottom: 4%;
     left: 35%;
 }
+.frontpage {
+    overflow: hidden;
+}
+
+.map-container {
+    transition: transform 0.9s ease-in-out, opacity 0.9s ease-in-out;
+}
+
+.map-container.zoom-in {
+    transform: scale(5); /* 放大 2.8 倍 */
+    opacity: 0;            /* 同時慢慢淡出，銜接下一頁 */
+}
